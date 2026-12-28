@@ -11,3 +11,5 @@ HANDOFF.md
 settings.json
 ag_unlocker
 ag_proxy
+backups/
+pending.json

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AI Unlocker — обслуживание Linux
+Comment=Диагностика, проверка обновлений и восстановление предыдущей версии
+Exec=sh -c "cd && exec /usr/bin/python3 -I -B .local/lib/agy-hub-cleanup/panel.py"
+Icon=preferences-system
+Terminal=false
+Categories=Utility;
+StartupNotify=false
