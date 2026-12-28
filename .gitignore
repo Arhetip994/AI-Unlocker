@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.log
+*.tar.gz
+*.backup
+*.orig-*
+.env*
+.group
+.exits
+HANDOFF.md
+settings.json
+ag_unlocker
+ag_proxy

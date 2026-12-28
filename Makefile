@@ -1,0 +1,17 @@
+SHELL := /bin/sh
+PREFIX := $(HOME)/.local/lib/agy-hub-cleanup
+UNITS := $(HOME)/.config/systemd/user
+
+.PHONY: help test install
+help:
+	@echo 'make test     Run tests with disposable processes'
+	@echo 'make install  Install per-user tools and units without starting a timer'
+
+test:
+	cd hub-cleanup && /usr/bin/python3 -B -m unittest -v
+	cd hub-cleanup && systemd-analyze --user verify "$$PWD/agy-hub-cleanup.service" "$$PWD/agy-hub-cleanup.timer"
+
+install:
+	@/usr/bin/python3 -I -B -c 'from os import pidfd_open; from signal import pidfd_send_signal'
+	install -Dm 644 -t "$(DESTDIR)$(PREFIX)" hub-cleanup/cleanup.py hub-cleanup/doctor.py
+	install -Dm 644 -t "$(DESTDIR)$(UNITS)" hub-cleanup/agy-hub-cleanup.service hub-cleanup/agy-hub-cleanup.timer

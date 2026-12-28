@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for orphaned Antigravity IDE hubs
+
+[Timer]
+OnActiveSec=2s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

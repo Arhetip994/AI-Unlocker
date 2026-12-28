@@ -1,0 +1,9 @@
+[Unit]
+Description=Clean up idle Antigravity IDE hubs after the IDE exits
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -B %h/.local/lib/agy-hub-cleanup/cleanup.py --apply
+NoNewPrivileges=yes
+Nice=10
+TimeoutStartSec=3min
